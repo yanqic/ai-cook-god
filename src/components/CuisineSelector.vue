@@ -13,7 +13,7 @@
            class="text-left p-3 rounded-xl border-2 transition-all duration-200 transform hover:scale-105"
            :class="{
              'bg-orange-100 border-black text-orange-800 shadow-md': selectedCuisine?.id === cuisine.id,
-             'bg-white bg-opacity-80 border-gray-200 text-gray-700 hover:border-black hover:shadow-md': selectedCuisine?.id !== cuisine.id
+             'bg-white bg-opacity-80 border-gray-200 text-gray-700 hover:border-gray hover:shadow-md': selectedCuisine?.id !== cuisine.id
            }"
            @click="selectCuisine(cuisine)"
          >
@@ -37,8 +37,8 @@
            :key="cuisine.id"
            class="text-left p-3 rounded-xl border-2 transition-all duration-200 transform hover:scale-105"
            :class="{
-             'bg-blue-100 border-blue-300 text-blue-800 shadow-md': selectedCuisine?.id === cuisine.id,
-             'bg-white bg-opacity-80 border-gray-200 text-gray-700 hover:border-blue-300 hover:shadow-md': selectedCuisine?.id !== cuisine.id
+             'bg-orange-100 border-black text-blue-800 shadow-md': selectedCuisine?.id === cuisine.id,
+             'bg-white bg-opacity-80 border-gray-200 text-gray-700 hover:border-gray hover:shadow-md': selectedCuisine?.id !== cuisine.id
            }"
            @click="selectCuisine(cuisine)"
          >

@@ -54,8 +54,23 @@ const handleGenerateRecipe = async () => {
     } else {
       alert('生成菜谱失败，请稍后重试！');
     }
-  } catch {
-    alert('生成菜谱时出现错误，请稍后重试！');
+  } catch (e){
+    console.error('错误属性:', e && typeof e === 'object' ? Object.getOwnPropertyNames(e) : 'N/A');
+
+    // 安全地获取错误消息
+    let errorMessage = '未知错误';
+    if (e instanceof Error) {
+      errorMessage = e.message;
+    } else if (typeof e === 'string') {
+      errorMessage = e;
+    } else if (e && typeof e === 'object' && 'message' in e) {
+      errorMessage = String(e.message);
+    } else {
+      errorMessage = String(e);
+    }
+
+    console.error('错误消息:', errorMessage);
+    alert(`生成菜谱时出现错误：${errorMessage}`);
   } finally {
     isGenerating.value = false;
   }

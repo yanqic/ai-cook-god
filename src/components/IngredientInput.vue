@@ -23,6 +23,27 @@
        <p class="text-xs text-gray-500 mt-1">支持蔬菜、肉类、调料等 (最多10种)</p>
      </div>
 
+     <!-- 已选食材 -->
+     <div v-if="selectedIngredients.length > 0">
+       <h3 class="text-sm font-semibold text-gray-700 mb-3">已选食材 ({{ selectedIngredients.length }})：</h3>
+       <div class="flex flex-wrap gap-2">
+         <span
+           v-for="ingredient in selectedIngredients"
+           :key="ingredient.id"
+           class="inline-flex items-center gap-2 bg-orange-100 text-orange-800 px-3 py-2 rounded-full text-sm font-medium shadow-sm"
+         >
+           <span class="text-lg">{{ getIngredientEmoji(ingredient.name) }}</span>
+           <span>{{ ingredient.name }}</span>
+           <button
+             class="w-5 h-5 bg-orange-200 hover:bg-red-200 text-orange-600 hover:text-red-600 rounded-full flex items-center justify-center transition-all duration-200 transform hover:scale-110 border-none"
+             @click="removeIngredient(ingredient)"
+           >
+             <span class="text-xs">✕</span>
+           </button>
+         </span>
+       </div>
+     </div>
+
      <!-- 快速选择食材按钮 -->
      <button
        class="w-full bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-semibold py-2 px-4 rounded-xl transition-all duration-200 transform hover:scale-105 shadow-md"
@@ -59,26 +80,6 @@
        </div>
      </div>
 
-     <!-- 已选食材 -->
-     <div v-if="selectedIngredients.length > 0">
-       <h3 class="text-sm font-semibold text-gray-700 mb-3">已选食材 ({{ selectedIngredients.length }})：</h3>
-       <div class="flex flex-wrap gap-2">
-         <span
-           v-for="ingredient in selectedIngredients"
-           :key="ingredient.id"
-           class="inline-flex items-center gap-2 bg-orange-100 text-orange-800 px-3 py-2 rounded-full text-sm font-medium shadow-sm"
-         >
-           <span class="text-lg">{{ getIngredientEmoji(ingredient.name) }}</span>
-           <span>{{ ingredient.name }}</span>
-           <button
-             class="w-5 h-5 bg-orange-200 hover:bg-red-200 text-orange-600 hover:text-red-600 rounded-full flex items-center justify-center transition-all duration-200 transform hover:scale-110"
-             @click="removeIngredient(ingredient)"
-           >
-             <span class="text-xs">✕</span>
-           </button>
-         </span>
-       </div>
-     </div>
    </div>
  </template>
 

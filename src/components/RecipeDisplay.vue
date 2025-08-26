@@ -56,65 +56,69 @@
          </div>
        </div>
 
-       <!-- 制作步骤 -->
-       <div class="bg-white bg-opacity-70 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-black mb-6">
-         <div class="flex items-center gap-2 mb-4">
-           <span class="text-2xl">👨‍🍳</span>
-           <h3 class="text-xl font-bold text-gray-800">制作步骤</h3>
-         </div>
-         <div class="space-y-4">
-           <div
-             v-for="(step, index) in recipe.steps"
-             :key="index"
-             class="flex gap-4 p-4 bg-gray-50 rounded-xl border border-gray-200"
-           >
-             <div class="flex-shrink-0 w-8 h-8 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-full flex items-center justify-center font-bold text-sm">
-               {{ index + 1 }}
+       <!-- 制作步骤和图片预览 - 左右布局 -->
+       <div class="flex gap-6 flex-col lg:flex-row">
+         <!-- 制作步骤 -->
+         <div class="flex-1">
+           <div class="bg-white bg-opacity-70 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-black mb-6">
+             <div class="flex items-center gap-2 mb-4">
+               <span class="text-2xl">👨‍🍳</span>
+               <h3 class="text-xl font-bold text-gray-800">制作步骤</h3>
              </div>
-             <div class="flex-1">
-               <p class="text-gray-800 leading-relaxed">{{ step }}</p>
+             <div class="space-y-4">
+               <div
+                 v-for="(step, index) in recipe.steps"
+                 :key="index"
+                 class="flex gap-4 p-4 bg-gray-50 rounded-xl border border-gray-200"
+               >
+                 <div class="flex-shrink-0 w-8 h-8 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-full flex items-center justify-center font-bold text-sm">
+                   {{ index + 1 }}
+                 </div>
+                 <div class="flex-1">
+                   <p class="text-gray-800 leading-relaxed">{{ step }}</p>
+                 </div>
+               </div>
              </div>
            </div>
          </div>
-       </div>
 
-       <!-- 操作按钮 -->
-       <div class="flex justify-center gap-4 flex-wrap">
-         <button
-           class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 transform hover:scale-105 shadow-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
-           :disabled="isGeneratingImage"
-           @click="generateImage"
-         >
-           <span class="text-lg">{{ isGeneratingImage ? '⏳' : '📸' }}</span>
-           {{ isGeneratingImage ? '生成中...' : '生成菜谱图片' }}
-         </button>
-         <button
-           class="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 transform hover:scale-105 shadow-lg flex items-center gap-2"
-           @click="shareRecipe"
-         >
-           <span class="text-lg">📤</span>
-           分享菜谱
-         </button>
-       </div>
-
-       <!-- 图片预览 -->
-       <div class="text-center">
-         <div class="bg-white bg-opacity-70 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-black">
-           <div class="flex items-center justify-center gap-2 mb-4">
-             <span class="text-2xl">📸</span>
-             <h3 class="text-xl font-bold text-gray-800">菜谱图片</h3>
-           </div>
-           <div v-if="recipe.image" class="relative">
-             <img
-               :src="recipe.image"
-               alt="菜谱图片"
-               class="rounded-2xl shadow-lg max-w-full h-auto"
-             />
-           </div>
-           <div v-else class="flex flex-col items-center justify-center py-12 bg-gray-50 rounded-2xl border-2 border-dashed border-gray-300">
-             <span class="text-6xl mb-4">🍽️</span>
-             <p class="text-gray-500 text-lg font-medium">暂无菜谱图片</p>
-             <p class="text-gray-400 text-sm mt-1">点击上方"生成菜谱图片"按钮创建美图</p>
+         <!-- 图片预览 -->
+         <div class="flex-1">
+           <div class="bg-white bg-opacity-70 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-black">
+             <div class="flex items-center justify-center gap-2 mb-4">
+               <span class="text-2xl">📸</span>
+               <h3 class="text-xl font-bold text-gray-800">菜谱图片</h3>
+             </div>
+             <!-- 操作按钮 -->
+             <div class="flex justify-center gap-4 flex-wrap mb-6">
+               <button
+                 class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 transform hover:scale-105 shadow-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                 :disabled="isGeneratingImage"
+                 @click="generateImage"
+               >
+                 <span class="text-lg">{{ isGeneratingImage ? '⏳' : '📸' }}</span>
+                 {{ isGeneratingImage ? '生成中...' : '生成菜谱图片' }}
+               </button>
+               <button
+                 class="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 transform hover:scale-105 shadow-lg flex items-center gap-2"
+                 @click="shareRecipe"
+               >
+                 <span class="text-lg">📤</span>
+                 分享菜谱
+               </button>
+             </div>
+             <div v-if="recipe.image" class="relative">
+               <img
+                 :src="recipe.image"
+                 alt="菜谱图片"
+                 class="rounded-2xl shadow-lg max-w-full h-auto"
+               />
+             </div>
+             <div v-else class="flex flex-col items-center justify-center py-12 bg-gray-50 rounded-2xl border-2 border-dashed border-gray-300">
+               <span class="text-6xl mb-4">🍽️</span>
+               <p class="text-gray-500 text-lg font-medium">暂无菜谱图片</p>
+               <p class="text-gray-400 text-sm mt-1">点击上方"生成菜谱图片"按钮创建美图</p>
+             </div>
            </div>
          </div>
        </div>
